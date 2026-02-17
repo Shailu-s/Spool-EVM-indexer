@@ -1,0 +1,20 @@
+# Copy from indexer.example.yaml and set RPC URL.
+# This file is the default CONFIG_PATH.
+
+indexer:
+  backfill_chunk_size: 2000
+  fetcher_concurrency: 3
+  use_block_receipts_api: true
+  retry_max_attempts: 5
+  retry_base_delay_ms: 1000
+  reorg_block_window: 200
+
+chains:
+  - id: ethereum
+    chain_id: 1
+    rpc_url: "https://eth.llamarpc.com"
+    confirmation_depth: 12
+    contracts:
+      - address: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        topics:
+          - "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
