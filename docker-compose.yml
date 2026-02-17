@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: spool
+      POSTGRES_PASSWORD: spool
+      POSTGRES_DB: spool
+    ports:
+      - "5432:5432"
+    volumes:
+      - spool_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spool -d spool"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  spool:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: "postgres://spool:spool@postgres:5432/spool?sslmode=disable"
+      CONFIG_PATH: "/app/configs/indexer.yaml"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  spool_pgdata:

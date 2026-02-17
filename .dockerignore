@@ -1,0 +1,10 @@
+.git
+.gitignore
+*.md
+bin/
+build.err
+.dockerignore
+docker-compose*.yml
+Dockerfile*
+.env
+.env.*
