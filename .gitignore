@@ -1,0 +1,19 @@
+# Build
+bin/
+*.exe
+
+# Env and secrets
+.env
+.env.*
+*.local
+
+# IDE
+.cursor/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+docs/
